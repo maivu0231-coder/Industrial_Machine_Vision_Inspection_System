@@ -10,7 +10,7 @@ Với mỗi frame, chương trình thực hiện:
 2. Làm mờ Gaussian để giảm nhiễu.
 3. Chuyển RGB sang HSV và tạo mask cho màu đỏ, xanh lá, vàng; áp dụng morphological opening và closing.
 4. Tìm contour, sau đó tính bounding box, diện tích và centroid; phân loại shape và size.
-5. Vẽ counting line từ `(880, 61)` đến `(880, 666)` và đánh dấu vật thể đã đếm khi centroid nằm trong phạm vi 10 pixel của line.
+5. Vẽ counting line  và đánh dấu vật thể đã đếm khi centroid nằm trong phạm vi 10 pixel của line.
 6. Đánh giá `PASS`/`FAIL` theo size, màu và shape hợp lệ.
 7. Hiển thị kết quả, lưu video output và ghi log CSV.
 ![ảnh demo kết quả](Images/image.png)
@@ -57,8 +57,6 @@ Cửa sổ hiển thị video có bounding box, track ID, color, shape và size.
 - Video đã chú thích: `Outputs/output.mp4`.
 - Log phát hiện: `Outputs/detections.csv`.
 - Các cột CSV: `track_id`, `frame`, `color`, `shape`, `size`, `area`, `bbox width`, `bbox height`, `status`.
-
-`.gitignore` bỏ qua các file sinh ra trong `Outputs/`, ngoại trừ `Outputs/output.mp4`, để video có thể được thêm vào Git và đẩy lên GitHub. CSV và ảnh debug không được thêm tự động.
 
 ## Ghi chú
 
