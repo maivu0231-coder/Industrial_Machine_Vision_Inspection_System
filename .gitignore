@@ -1,0 +1,16 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Local environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Generated output files, except the annotated video requested for GitHub
+Outputs/*
+!Outputs/output.mp4

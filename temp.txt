@@ -1,0 +1,18 @@
+FPS: 24.0
+Width: 1280
+Height: 720
+Total frames: 192
+Duration: 8.0 seconds
+hãy đọc trước chứ chưa code.đây là cấu trúc tracks mà ta sẽ thống nhất tracks = {\
+&#x20;   track_id #id tương ứng của sản phẩm như id=1 là sản phẩm tròn,2 là sản phẩm vuông ,3 là sản phẩm tam giác: {\
+&#x20;       "bbox": [],#bouding box của sản phẩm\
+&#x20;       "centroid": [],#tọa độ tâm của sản phẩm\
+&#x20;       "color": "red",#phân loại màu gì\
+&#x20;       "shape": "square",#phân loại thuộc thể loại gì\
+&#x20;       "size": "small",#phân loại kích thước kiểu gì\
+&#x20;       "area": [],#diện tích\
+&#x20;       "frames": [],#lưu các frame mà ta phát hiện sản phẩm\
+&#x20;       "counted": False,#check xem đếm chưa\
+&#x20;       "status": "PASS"#check xem có pass kh\
+&#x20;   }\
+}
