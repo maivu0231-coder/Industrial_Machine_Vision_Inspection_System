@@ -1,4 +1,4 @@
-
+[English](README.md) | [Tiếng Việt](README.vn.md)
 
 # Industrial_Machine_Vision_Inspection_System
 
@@ -67,4 +67,3 @@ The video display window shows bounding boxes, track IDs, colors, shapes, and si
 - HSV thresholds and area thresholds in `src/` may need to be adjusted depending on lighting conditions, product colors, and video resolution.
 - Object size is classified based on the ratio of contour area to frame area: below 1% is `small`, from 1% to below 5% is `medium`, and 5% or above is `large`.
 - IDs across frames are matched based on the nearest centroid and the same color. This is a simple tracking method and may cause mismatches when objects overlap or are close to each other.
-
