@@ -1,6 +1,6 @@
 
 
-# Tennis Analyst Project: Colored Object Detection
+# Industrial_Machine_Vision_Inspection_System
 
 A video processing project for detecting and classifying products based on their color, shape, and size. The program detects contours, assigns simple tracking IDs across frames, marks objects that have crossed the counting line, displays counts by shape, saves annotated videos, and exports detection logs to CSV.
 
