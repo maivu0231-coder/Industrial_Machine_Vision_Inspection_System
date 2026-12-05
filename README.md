@@ -1,65 +1,70 @@
+
+
 # Tennis Analyst Project: Colored Object Detection
 
-Dự án xử lý video để phát hiện và phân loại các sản phẩm theo màu sắc, hình dạng và kích thước. Chương trình tìm contour, gán ID theo dõi đơn giản giữa các frame, đánh dấu vật thể đã đi qua counting line, hiển thị số lượng theo hình dạng, lưu video có chú thích và xuất log CSV.
+A video processing project for detecting and classifying products based on their color, shape, and size. The program detects contours, assigns simple tracking IDs across frames, marks objects that have crossed the counting line, displays counts by shape, saves annotated videos, and exports detection logs to CSV.
 
 ## Pipeline
 
-Với mỗi frame, chương trình thực hiện:
+For each frame, the program performs the following steps:
 
-1. Đọc frame từ video.
-2. Làm mờ Gaussian để giảm nhiễu.
-3. Chuyển RGB sang HSV và tạo mask cho màu đỏ, xanh lá, vàng; áp dụng morphological opening và closing.
-4. Tìm contour, sau đó tính bounding box, diện tích và centroid; phân loại shape và size.
-5. Vẽ counting line  và đánh dấu vật thể đã đếm khi centroid nằm trong phạm vi 10 pixel của line.
-6. Đánh giá `PASS`/`FAIL` theo size, màu và shape hợp lệ.
-7. Hiển thị kết quả, lưu video output và ghi log CSV.
-![ảnh demo kết quả](Images/image.png)
-Các module xử lý nằm trong `src/`: `preprocess.py`, `color_segmentation.py`, `feature_extraction.py`, `extract_object_counting_feature.py` và `evaluation_object_detection.py`. `src/tracker.py` cung cấp các import tương thích.
+1. Read a frame from the video.
+2. Apply Gaussian Blur to reduce noise.
+3. Convert RGB to HSV and create masks for red, green, and yellow; apply morphological opening and closing.
+4. Detect contours, then calculate bounding boxes, areas, and centroids; classify object shapes and sizes.
+5. Draw the counting line and mark objects as counted when their centroids are within 10 pixels of the line.
+6. Evaluate `PASS`/`FAIL` based on valid size, color, and shape criteria.
+7. Display the results, save the output video, and write detection logs to CSV.
 
-## Yêu cầu
+![Demo Result](Images/image.png)
 
-- Python 3.9 trở lên.
-- Video đầu vào. Mặc định chương trình đọc `Inputs/Input.mp4`.
-- Môi trường desktop có hỗ trợ cửa sổ OpenCV để xem video trực tiếp.
+The processing modules are located in `src/`: `preprocess.py`, `color_segmentation.py`, `feature_extraction.py`, `extract_object_counting_feature.py`, and `evaluation_object_detection.py`. `src/tracker.py` provides compatible imports.
 
-## Cài đặt
+## Requirements
 
-Từ thư mục dự án, tạo môi trường và cài các thư viện:
+- Python 3.9 or later.
+- An input video. By default, the program reads `Inputs/Input.mp4`.
+- A desktop environment that supports OpenCV windows for real-time video display.
+
+## Installation
+
+From the project directory, create a virtual environment and install the required libraries:
 
 ```bash
 python -m venv .venv
 ```
 
-Kích hoạt môi trường ảo phù hợp với hệ điều hành, sau đó chạy:
+Activate the virtual environment according to your operating system, then run:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Chạy
+## Running the Project
 
-Chạy bằng video mặc định:
+Run the program using the default video:
 
 ```bash
 python main.py
 ```
 
-Hoặc truyền đường dẫn video và nơi lưu CSV/video:
+Or specify the video path and the locations for saving the CSV log and output video:
 
 ```bash
 python main.py "Inputs/Input.mp4" --csv "Outputs/detections.csv" --output-video "Outputs/output.mp4"
 ```
 
-Cửa sổ hiển thị video có bounding box, track ID, color, shape và size. Số lượng circle, square và triangle đã qua line được hiển thị ở phía trên. Nhấn `q` để dừng.
+The video display window shows bounding boxes, track IDs, colors, shapes, and sizes. The counts of circles, squares, and triangles that have crossed the line are displayed at the top. Press `q` to stop the program.
 
-## Kết quả
+## Results
 
-- Video đã chú thích: `Outputs/output.mp4`.
-- Log phát hiện: `Outputs/detections.csv`.
-- Các cột CSV: `track_id`, `frame`, `color`, `shape`, `size`, `area`, `bbox width`, `bbox height`, `status`.
+- Annotated video: `Outputs/output.mp4`.
+- Detection log: `Outputs/detections.csv`.
+- CSV columns: `track_id`, `frame`, `color`, `shape`, `size`, `area`, `bbox width`, `bbox height`, `status`.
 
-## Ghi chú
+## Notes
 
-- Ngưỡng HSV và ngưỡng diện tích trong `src/` có thể cần điều chỉnh theo ánh sáng, màu sản phẩm và kích thước video.
-- Size được phân loại theo tỷ lệ diện tích contour trên diện tích frame: dưới 1% là `small`, từ 1% đến dưới 5% là `medium`, từ 5% trở lên là `large`.
-- ID giữa các frame được ghép theo centroid gần nhất và cùng màu; đây là cách theo dõi đơn giản, có thể nhầm khi vật thể giao nhau hoặc ở gần nhau.
+- HSV thresholds and area thresholds in `src/` may need to be adjusted depending on lighting conditions, product colors, and video resolution.
+- Object size is classified based on the ratio of contour area to frame area: below 1% is `small`, from 1% to below 5% is `medium`, and 5% or above is `large`.
+- IDs across frames are matched based on the nearest centroid and the same color. This is a simple tracking method and may cause mismatches when objects overlap or are close to each other.
+
